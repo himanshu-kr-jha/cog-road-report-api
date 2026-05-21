@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+pandas
+jinja2
+weasyprint
+matplotlib
+boto3

@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>Cognecto Geo Snap Survey Report</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 15mm 12mm 20mm 12mm;
+            @bottom-center {
+                content: "Page " counter(page) " | Cognecto Geo Snap Survey Report";
+                font-size: 9pt;
+                color: #718096;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11pt;
+            color: #1a202c;
+            line-height: 1.5;
+            background: white;
+        }
+
+        .page {
+            page-break-after: always;
+            padding: 0;
+        }
+
+        .page:last-child {
+            page-break-after: avoid;
+        }
+
+        /* Header */
+        .report-header {
+            background-color: #2c5aa0;
+            padding: 16pt 20pt;
+            margin-bottom: 16pt;
+            color: white;
+        }
+
+        .header-content {
+            display: block;
+        }
+
+        .header-title {
+            font-size: 20pt;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 4pt;
+        }
+
+        .header-subtitle {
+            color: #cce0ff;
+            font-size: 11pt;
+        }
+
+        /* Main Title Section */
+        .report-title-section {
+            margin-bottom: 14pt;
+            overflow: hidden;
+        }
+
+        .report-title-left {
+            float: left;
+            width: 65%;
+        }
+
+        .report-title-right {
+            float: right;
+            width: 30%;
+        }
+
+        .report-title-left h1 {
+            font-size: 20pt;
+            font-weight: bold;
+            color: #1a202c;
+            margin-bottom: 6pt;
+            border: none;
+            padding: 0;
+        }
+
+        .report-date {
+            font-size: 11pt;
+            color: #4a5568;
+            margin-bottom: 6pt;
+        }
+
+        .report-meta {
+            font-size: 10pt;
+            color: #718096;
+        }
+
+        .progress-card {
+            background-color: #2c5aa0;
+            color: white;
+            padding: 14pt 18pt;
+            text-align: center;
+        }
+
+        .progress-label {
+            font-size: 9pt;
+            margin-bottom: 4pt;
+            text-transform: uppercase;
+            letter-spacing: 1pt;
+        }
+
+        .progress-value {
+            font-size: 32pt;
+            font-weight: bold;
+            margin-bottom: 2pt;
+        }
+
+        .progress-change {
+            font-size: 9pt;
+        }
+
+        .divider {
+            height: 2pt;
+            background-color: #2c5aa0;
+            margin: 14pt 0;
+        }
+
+        .clearfix {
+            clear: both;
+        }
+
+        /* Metrics Grid - using table for OpenHTMLtoPDF compatibility */
+        .metrics-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 8pt;
+            margin-bottom: 14pt;
+        }
+
+        .metrics-table td {
+            width: 25%;
+            vertical-align: top;
+            padding: 0;
+        }
+
+        .metric-card {
+            border: 1pt solid #e2e8f0;
+            border-top: 3pt solid #2c5aa0;
+            padding: 14pt;
+            background-color: #fafbfc;
+        }
+
+        .metric-card.green {
+            border-top-color: #2f855a;
+        }
+
+        .metric-card.purple {
+            border-top-color: #553c9a;
+        }
+
+        .metric-card.orange {
+            border-top-color: #c05621;
+        }
+
+        .metric-icon {
+            width: 36pt;
+            height: 36pt;
+            background-color: #2c5aa0;
+            color: white;
+            text-align: center;
+            line-height: 36pt;
+            font-size: 16pt;
+            margin-bottom: 10pt;
+        }
+
+        .metric-card.green .metric-icon {
+            background-color: #2f855a;
+        }
+
+        .metric-card.purple .metric-icon {
+            background-color: #553c9a;
+        }
+
+        .metric-card.orange .metric-icon {
+            background-color: #c05621;
+        }
+
+        .metric-value {
+            font-size: 22pt;
+            font-weight: bold;
+            margin-bottom: 4pt;
+            color: #2c5aa0;
+        }
+
+        .metric-card.green .metric-value {
+            color: #2f855a;
+        }
+
+        .metric-card.purple .metric-value {
+            color: #553c9a;
+        }
+
+        .metric-card.orange .metric-value {
+            color: #c05621;
+        }
+
+        .metric-label {
+            font-size: 10pt;
+            color: #1a202c;
+            font-weight: bold;
+        }
+
+        .metric-sublabel {
+            font-size: 9pt;
+            color: #718096;
+            margin-top: 2pt;
+        }
+
+        /* Sections Grid */
+        .sections-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 8pt;
+        }
+
+        .sections-table td {
+            width: 33.33%;
+            vertical-align: top;
+            padding: 0;
+        }
+
+        .section-card {
+            border: 1pt solid #e2e8f0;
+            padding: 14pt;
+            background-color: #fafbfc;
+        }
+
+        .section-header {
+            margin-bottom: 12pt;
+            padding-bottom: 10pt;
+            border-bottom: 2pt solid #edf2f7;
+        }
+
+        .section-icon {
+            display: inline-block;
+            width: 26pt;
+            height: 26pt;
+            text-align: center;
+            line-height: 26pt;
+            font-size: 12pt;
+            margin-right: 8pt;
+            vertical-align: middle;
+        }
+
+        .section-icon.success {
+            background-color: #48bb78;
+            color: white;
+        }
+
+        .section-icon.warning {
+            background-color: #ed8936;
+            color: white;
+        }
+
+        .section-icon.info {
+            background-color: #4299e1;
+            color: white;
+        }
+
+        .section-title {
+            display: inline-block;
+            font-size: 12pt;
+            font-weight: bold;
+            color: #1a202c;
+            vertical-align: middle;
+        }
+
+        .section-item {
+            padding: 8pt 0;
+            border-bottom: 1pt solid #f1f5f9;
+            overflow: hidden;
+        }
+
+        .section-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-left {
+            float: left;
+        }
+
+        .item-right {
+            float: right;
+        }
+
+        .item-name {
+            font-size: 10pt;
+            font-weight: bold;
+            color: #2d3748;
+        }
+
+        .item-location {
+            font-size: 9pt;
+            color: #718096;
+            margin-top: 2pt;
+        }
+
+        .item-value {
+            font-size: 12pt;
+            font-weight: bold;
+            color: #2c5aa0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3pt 8pt;
+            font-size: 8pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5pt;
+        }
+
+        .badge-success {
+            background-color: #c6f6d5;
+            color: #22543d;
+        }
+
+        .badge-warning {
+            background-color: #fef3c7;
+            color: #92400e;
+        }
+
+        .badge-danger {
+            background-color: #fed7d7;
+            color: #742a2a;
+        }
+
+        /* Content Sections */
+        .content-section {
+            padding: 0;
+            page-break-inside: avoid;
+        }
+
+        h1 {
+            font-size: 18pt;
+            color: #1a202c;
+            font-weight: bold;
+            margin-bottom: 12pt;
+            padding-bottom: 6pt;
+            border-bottom: 2pt solid #2c5aa0;
+        }
+
+        h2 {
+            font-size: 14pt;
+            color: #2c5aa0;
+            font-weight: bold;
+            margin-bottom: 8pt;
+            margin-top: 14pt;
+        }
+
+        h3 {
+            font-size: 12pt;
+            color: #2d3748;
+            font-weight: bold;
+            margin-bottom: 6pt;
+        }
+
+        p {
+            color: #4a5568;
+            margin-bottom: 8pt;
+            text-align: justify;
+            font-size: 10pt;
+        }
+
+        ul, ol {
+            margin: 8pt 0 8pt 18pt;
+            color: #4a5568;
+            font-size: 10pt;
+        }
+
+        li {
+            margin-bottom: 5pt;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 12pt 0;
+        }
+
+        th, td {
+            padding: 8pt 10pt;
+            text-align: left;
+            border: 1pt solid #e2e8f0;
+            font-size: 10pt;
+        }
+
+        th {
+            background-color: #2c5aa0;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 9pt;
+            letter-spacing: 0.5pt;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .table-caption {
+            text-align: center;
+            font-weight: bold;
+            font-size: 9pt;
+            margin: 8pt 0 14pt;
+            color: #4a5568;
+        }
+
+        /* Figures */
+        .figure {
+            text-align: center;
+            margin: 14pt 0;
+            padding: 14pt;
+            background-color: #fafbfc;
+            border: 1pt solid #e2e8f0;
+            page-break-inside: avoid;
+        }
+
+        .figure-placeholder {
+            border: 1pt dashed #cbd5e0;
+            background-color: #f7fafc;
+            height: 200pt;
+            padding-top: 70pt;
+            text-align: center;
+            color: #4a5568;
+        }
+
+        .figure-caption {
+            font-size: 10pt;
+            font-weight: bold;
+            margin-top: 8pt;
+            color: #4a5568;
+        }
+
+        /* Boxes */
+        .summary-box {
+            background-color: #ebf8ff;
+            border: 1pt solid #4299e1;
+            border-left: 4pt solid #2c5aa0;
+            padding: 14pt;
+            margin: 14pt 0;
+            page-break-inside: avoid;
+        }
+
+        .summary-box h3 {
+            color: #2c5aa0;
+            margin-top: 0;
+            font-size: 12pt;
+        }
+
+        .summary-box ol {
+            margin-bottom: 0;
+        }
+
+        .final-rating {
+            background-color: #f0fff4;
+            border: 2pt solid #48bb78;
+            padding: 20pt;
+            text-align: center;
+            margin: 14pt 0;
+            page-break-inside: avoid;
+        }
+
+        .final-rating h3 {
+            color: #2f855a;
+            margin-top: 0;
+            font-size: 12pt;
+        }
+
+        .rating-value {
+            font-size: 40pt;
+            font-weight: bold;
+            color: #2f855a;
+            margin: 10pt 0;
+        }
+
+        .inference {
+            background-color: #f8fafc;
+            border: 1pt solid #e2e8f0;
+            border-left: 3pt solid #4299e1;
+            padding: 12pt 14pt;
+            margin: 14pt 0;
+            page-break-inside: avoid;
+        }
+
+        .inference h4 {
+            color: #2c5aa0;
+            margin-top: 0;
+            font-weight: bold;
+            font-size: 11pt;
+            margin-bottom: 6pt;
+        }
+
+        .inference ul {
+            margin-bottom: 0;
+        }
+
+        .note-box {
+            background-color: #f8fafc;
+            border-left: 3pt solid #718096;
+            padding: 12pt;
+            margin: 14pt 0;
+            font-style: italic;
+        }
+
+        /* TOC styles */
+        .toc-table {
+            border: none;
+        }
+
+        .toc-table td {
+            border: none;
+            padding: 6pt 8pt;
+        }
+
+        .toc-table tr:nth-child(even) {
+            background-color: transparent;
+        }
+
+        .toc-level-1 td {
+            font-weight: bold;
+            padding-top: 10pt;
+        }
+
+        .toc-level-2 td:first-child {
+            padding-left: 20pt;
+        }
+
+        .toc-page {
+            text-align: center;
+            color: #2c5aa0;
+            font-weight: bold;
+        }
+
+        /* Page footer inline (backup for renderers that don't support @page) */
+        .page-footer {
+            margin-top: 16pt;
+            padding-top: 10pt;
+            border-top: 1pt solid #e2e8f0;
+            text-align: center;
+            font-size: 9pt;
+            color: #718096;
+        }
+
+        .doc-footer {
+            margin-top: 30pt;
+            padding-top: 12pt;
+            border-top: 1pt solid #cfd8e3;
+            text-align: center;
+            font-size: 9pt;
+            color: #777;
+        }
+
+        /* Print optimization */
+        @media print {
+            body {
+                background: white;
+            }
+            .page {
+                page-break-after: always;
+            }
+            .page:last-child {
+                page-break-after: avoid;
+            }
+        }
+
+        /* Prevent orphans */
+        h1, h2, h3 {
+            page-break-after: avoid;
+        }
+
+        table, .figure, .inference, .summary-box, .final-rating {
+            page-break-inside: avoid;
+        }
+
+        .figure {
+    text-align: center;
+    margin: 20px 0;
+    page-break-inside: avoid;
+}
+
+.figure img {
+    width: 100%;
+    max-width: 550px;
+    height: auto;
+    border: 1px solid #444;
+    padding: 6px;
+}
+    </style>
+</head>
+<body>
+
+<!-- PAGE 1: Dashboard -->
+<div class="page">
+    <div class="report-header">
+        <div class="header-content">
+            <div class="header-title">Road Survey Report</div>
+            <div class="header-subtitle">Cognecto Geo Snap Report</div>
+        </div>
+    </div>
+
+    <div class="report-title-section">
+        <div class="report-title-left">
+            <h1 style="border: none; margin-bottom: 8pt;">Road Condition Assessment Report</h1>
+            <div class="report-date">Daily Progress Summary - <span>{{ formattedDate }}</span></div>
+            <div class="report-meta"><span>{{ totalLength }}</span> km Total Length - <span>{{ surveyLocation }}</span></div>
+        </div>
+        <div class="report-title-right">
+            <div class="progress-card">
+                <div class="progress-label">Overall Rating</div>
+                <div class="progress-value">{{ overallRating }}</div>
+                <div class="progress-change">Out of 3.0 scale</div>
+            </div>
+        </div>
+        <div class="clearfix"></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <table class="metrics-table">
+        <tr>
+            <td>
+                <div class="metric-card">
+                    <div class="metric-icon">W</div>
+                    <div class="metric-value">{{ averageWidth }}</div>
+                    <div class="metric-label">Average Width</div>
+                    <div class="metric-sublabel">Road width measurement</div>
+                </div>
+            </td>
+            <td>
+                <div class="metric-card green">
+                    <div class="metric-icon">&#10003;</div>
+                    <div class="metric-value">{{ overallCondition }}</div>
+                    <div class="metric-label">Overall Condition</div>
+                    <div class="metric-sublabel">Based on defect analysis</div>
+                </div>
+            </td>
+            <td>
+                <div class="metric-card purple">
+                    <div class="metric-icon">#</div>
+                    <div class="metric-value">{{ defectTypesCount }}</div>
+                    <div class="metric-label">Defect Types</div>
+                    <div class="metric-sublabel">Detected categories</div>
+                </div>
+            </td>
+            <td>
+                <div class="metric-card orange">
+                    <div class="metric-icon">!</div>
+                    <div class="metric-value">{{ criticalIssuesCount }}</div>
+                    <div class="metric-label">Critical Issues</div>
+                    <div class="metric-sublabel">Immediate attention required</div>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <table class="sections-table">
+        <tr>
+            <td>
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="section-icon success">&#10003;</span>
+                        <span class="section-title">Top Performance</span>
+                    </div>
+                    {% for item in topPerformance %}
+                    <div class="section-item">
+                        <div class="item-left">
+                            <div class="item-name">{{ item.name }}</div>
+                            <div class="item-location">{{ item.location }}</div>
+                        </div>
+                        <div class="item-right">
+                            <span class="badge badge-success">Good</span>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </td>
+            <td>
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="section-icon warning">!</span>
+                        <span class="section-title">Critical Issues</span>
+                    </div>
+                    {% for item in criticalIssues %}
+                    <div class="section-item">
+                        <div class="item-left">
+                            <div class="item-name">{{ item.name }}</div>
+                            <div class="item-location">{{ item.location }}</div>
+                        </div>
+                        <div class="item-right">
+                            <span class="badge badge-{{ item.severity }}">{{ item.severityLabel }}</span>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </td>
+            <td>
+                <div class="section-card">
+                    <div class="section-header">
+                        <span class="section-icon info">i</span>
+                        <span class="section-title">Section Status</span>
+                    </div>
+                    <div class="section-item">
+                        <div class="item-left">
+                            <div class="item-name">Surveyed</div>
+                            <div class="item-location">{{ totalLength }} km</div>
+                        </div>
+                        <div class="item-right">
+                            <div class="item-value">100%</div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="section-item">
+                        <div class="item-left">
+                            <div class="item-name">Analyzed</div>
+                            <div class="item-location">10m intervals</div>
+                        </div>
+                        <div class="item-right">
+                            <div class="item-value">&#10003;</div>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                </div>
+            </td>
+        </tr>
+    </table>
+</div>
+
+<!-- PAGE 2: Contents -->
+<div class="page">
+    <h1 style="text-align: center; border: none;">Contents</h1>
+    <table class="toc-table">
+        <tr class="toc-level-1"><td>0.1 Executive Summary</td><td class="toc-page">5</td></tr>
+        <tr class="toc-level-2"><td>0.1.1 WayVision</td><td class="toc-page">6</td></tr>
+        <tr class="toc-level-2"><td>0.1.2 Overview</td><td class="toc-page">6</td></tr>
+        <tr class="toc-level-2"><td>0.1.3 Technical Details</td><td class="toc-page">6</td></tr>
+        <tr class="toc-level-1"><td>0.2 Criteria for Pavement Distress Severity</td><td class="toc-page">9</td></tr>
+        <tr class="toc-level-2"><td>0.2.1 Pavement Condition Overview</td><td class="toc-page">9</td></tr>
+        <tr class="toc-level-2"><td>0.2.2 Rut Depth</td><td class="toc-page">9</td></tr>
+        <tr class="toc-level-2"><td>0.2.3 Raveling</td><td class="toc-page">10</td></tr>
+        <tr class="toc-level-2"><td>0.2.4 Bleeding</td><td class="toc-page">10</td></tr>
+        <tr class="toc-level-2"><td>0.2.5 Cracking</td><td class="toc-page">11</td></tr>
+        <tr class="toc-level-2"><td>0.2.6 Potholes</td><td class="toc-page">11</td></tr>
+        <tr class="toc-level-2"><td>0.2.7 Patching</td><td class="toc-page">11</td></tr>
+        <tr class="toc-level-2"><td>0.2.8 Depression</td><td class="toc-page">12</td></tr>
+        <tr class="toc-level-2"><td>0.2.9 Edge Break</td><td class="toc-page">12</td></tr>
+        <tr class="toc-level-1"><td>0.3 Results</td><td class="toc-page">13</td></tr>
+        <tr class="toc-level-2"><td>0.3.1 Road Width</td><td class="toc-page">14</td></tr>
+        <tr class="toc-level-2"><td>0.3.2 Potholes</td><td class="toc-page">15</td></tr>
+        <tr class="toc-level-2"><td>0.3.3 Raveling</td><td class="toc-page">16</td></tr>
+        <tr class="toc-level-2"><td>0.3.4 Patchwork</td><td class="toc-page">17</td></tr>
+        <tr class="toc-level-2"><td>0.3.5 Cracking</td><td class="toc-page">18</td></tr>
+        <tr class="toc-level-2"><td>0.3.6 Shoving, Depression, Edge Break</td><td class="toc-page">19</td></tr>
+        <tr class="toc-level-1"><td>0.4 Ratings</td><td class="toc-page">21</td></tr>
+    </table>
+</div>
+
+<!-- PAGE 3: List of Figures -->
+<div class="page">
+    <h1 style="text-align: center; border: none;">List of Figures</h1>
+    <table class="toc-table">
+        <tr><td>Figure 1: Graphical depiction of technical workflow</td><td class="toc-page">8</td></tr>
+        <tr><td>Figure 2: Road width per Chainage</td><td class="toc-page">14</td></tr>
+        <tr><td>Figure 3: Graph of defect percentage for Potholes</td><td class="toc-page">15</td></tr>
+        <tr><td>Figure 4: Graph of defect percentage for Ravelling</td><td class="toc-page">16</td></tr>
+        <tr><td>Figure 5: Graph of defect percentage for Patchwork</td><td class="toc-page">17</td></tr>
+        <tr><td>Figure 6: Graph of defect percentage for Edge Break</td><td class="toc-page">19</td></tr>
+    </table>
+</div>
+
+<!-- PAGE 4: List of Tables -->
+<div class="page">
+    <h1 style="text-align: center; border: none;">List of Tables</h1>
+    <table class="toc-table">
+        <tr><td>Table 1: Rut Depth Severity Levels</td><td class="toc-page">10</td></tr>
+        <tr><td>Table 2: Severity Levels for Raveling</td><td class="toc-page">10</td></tr>
+        <tr><td>Table 3: Severity Levels for Bleeding</td><td class="toc-page">10</td></tr>
+        <tr><td>Table 4: Severity Levels for Cracking</td><td class="toc-page">11</td></tr>
+        <tr><td>Table 5: Severity Levels for Potholes</td><td class="toc-page">11</td></tr>
+        <tr><td>Table 6: Severity Levels for Patching</td><td class="toc-page">11</td></tr>
+        <tr><td>Table 7: Severity Levels for Depression</td><td class="toc-page">12</td></tr>
+        <tr><td>Table 8: Severity Levels for Edge Break</td><td class="toc-page">12</td></tr>
+    </table>
+</div>
+
+<!-- PAGE 5: Executive Summary -->
+<div class="page">
+    <div class="content-section">
+        <h1>0.1 Executive Summary</h1>
+        <p>
+            This report presents the findings of a road survey project conducted utilizing
+            WayVision, an advanced AI-powered computer vision solution. By automating data
+            collection and analysis processes, WayVision significantly streamlined the road
+            survey process, reducing time and costs associated with traditional methods.
+            The system's ability to accurately identify and assess pavement defects and furniture conditions provided
+            valuable insights into the overall state of the road infrastructure. This report outlines the project methodology,
+            data analysis, and key findings, providing a comprehensive overview of the road asset.
+        </p>
+    </div>
+</div>
+
+<!-- PAGE 6: WayVision Overview -->
+<div class="page">
+    <div class="content-section">
+        <h2>0.1.1 WayVision</h2>
+        <h2>0.1.2 Overview</h2>
+        <p>
+            Our innovative AI solution, WayVision, built on advanced computer vision techniques, delivers accurate and
+            efficient pavement and furniture assessments. We automate the data collection and analysis, providing
+            valuable insights that help optimize infrastructure management and resource allocation.
+        </p>
+        <p><strong>Our core offerings include:</strong></p>
+        <ul>
+            <li><strong>Automated Pavement Distress Detection:</strong> Utilizing advanced image processing and machine learning techniques, we accurately identify and classify various pavement distresses like cracks, potholes, raveling, rutting, patching, shoving, depressions, and edge breaks, adhering to IRC 82 Standards.</li>
+            <li><strong>Relative Roughness Measurement:</strong> We employ state-of-the-art equipment to measure road roughness, providing valuable data on ride quality and potential safety concerns.</li>
+            <li><strong>Pavement Details Extraction:</strong> Our solutions extract critical details about the pavement itself, including its type, width, shoulder information, and cross-section data.</li>
+            <li><strong>Road Inventory &amp; Furniture Data Capture:</strong> We capture comprehensive road inventory data, incorporating chainages, geo-coordinates, plantation details, streetlights, and signage information.</li>
+        </ul>
+
+        <h2>0.1.3 Technical Details</h2>
+        <p>The survey employed an ordinary vehicle mounted with:</p>
+        <ul>
+            <li>High-precision mounted cameras</li>
+            <li>Advanced Global Positioning System (GPS)</li>
+        </ul>
+        <p>Video footage captured during the survey underwent comprehensive processing and analysis using cutting-edge AI/ML algorithms. This process yielded a wealth of data crucial for:</p>
+        <ul>
+            <li>Road Asset Management</li>
+            <li>Pavement Maintenance Management Systems</li>
+        </ul>
+        <p>This high-speed data acquisition ensures minimal disruption to traffic flow while maintaining the highest standards of accuracy and comprehensiveness in our assessments.</p>
+    </div>
+</div>
+
+<!-- PAGE 7-8: Technical Workflow Figure -->
+<div class="page">
+    <div class="figure">
+        <img src="https://lh3.googleusercontent.com/pw/AP1GczNiBvxL5wNpOSGBldBWYs5sMDNmII_mGbJyCjaG74rtERzhb1cpLxPXozXn4ZKVy3o8qLpSdlovXog3kvnhpTX9X9xv_0DLKhazZD07BMw1OVJdx4giU6whFVA6IciKbAhj703REpRWrROJxgr6sFTLkw=w1026-h1010-s-no-gm?authuser=0"/>
+        <div class="figure-caption">Figure 1: Graphical depiction of technical workflow</div>
+    </div>
+</div>
+
+<!-- PAGE 9: Criteria for Pavement Distress Severity -->
+<div class="page">
+    <div class="content-section">
+        <h1>0.2 Criteria for Pavement Distress Severity</h1>
+        <p>
+            The evaluation of pavement condition is a critical aspect of road maintenance and rehabilitation. This section
+            outlines the parameters and criteria used for analyzing the data obtained through our comprehensive survey.
+            These criteria are based on established standards and guidelines, primarily referencing the Indian Roads
+            Congress (IRC) specifications.
+        </p>
+
+        <h2>0.2.1 Pavement Condition Overview</h2>
+        <p>In our analysis, we have considered a total of 8 distinct pavement distresses:</p>
+        <ol>
+            <li>Rutting</li>
+            <li>Raveling</li>
+            <li>Bleeding</li>
+            <li>Cracking (including alligator, longitudinal, and transverse cracks)</li>
+            <li>Potholes</li>
+            <li>Edge breaks</li>
+            <li>Patching</li>
+            <li>Depression</li>
+        </ol>
+
+        <h2>0.2.2 Rut Depth</h2>
+        <p>Rutting is a surface depression in the wheel paths of a pavement surface. It is one of the primary indicators of pavement structural integrity.</p>
+        <table>
+            <thead><tr><th>Severity Level</th><th>Rut Depth Range</th></tr></thead>
+            <tbody>
+                <tr><td>Good</td><td>0-5 mm</td></tr>
+                <tr><td>Fair</td><td>5-10 mm</td></tr>
+                <tr><td>Poor</td><td>10-20 mm</td></tr>
+                <tr><td>Very Poor</td><td>&gt; 20 mm</td></tr>
+            </tbody>
+        </table>
+        <div class="table-caption">Table 1: Rut Depth Severity Levels</div>
+
+        <h2>0.2.3 Raveling</h2>
+        <p>Raveling refers to the progressive disintegration of the pavement surface due to loss of aggregate particles.</p>
+        <table>
+            <thead><tr><th>Severity Level</th><th>Raveling</th></tr></thead>
+            <tbody>
+                <tr><td>Poor</td><td>&gt; 10%</td></tr>
+                <tr><td>Fair</td><td>1 - 10%</td></tr>
+                <tr><td>Good</td><td>&lt; 1%</td></tr>
+            </tbody>
+        </table>
+        <div class="table-caption">Table 2: Severity Levels for Raveling</div>
+
+        <h2>0.2.4 Bleeding</h2>
+        <table>
+            <thead><tr><th>Severity Level</th><th>Bleeding</th></tr></thead>
+            <tbody>
+                <tr><td>Poor</td><td>&gt; 5%</td></tr>
+                <tr><td>Fair</td><td>1 - 5%</td></tr>
+                <tr><td>Good</td><td>&lt; 1%</td></tr>
+            </tbody>
+        </table>
+        <div class="table-caption">Table 3: Severity Levels for Bleeding</div>
+    </div>
+</div>
+
+<!-- PAGE 10-11: Cracking to Edge Break -->
+<div class="page">
+    <div class="content-section">
+        <h2>0.2.5 Cracking</h2>
+        <table>
+            <thead><tr><th>Severity Level</th><th>Cracking</th></tr></thead>
+            <tbody>
+                <tr><td>Poor</td><td>&gt; 10%</td></tr>
+                <tr><td>Fair</td><td>5 - 10%</td></tr>
+                <tr><td>Good</td><td>&lt; 5%</td></tr>
+            </tbody>
+        </table>
+        <div class="table-caption">Table 4: Severity Levels for Cracking</div>
+
+        <h2>0.2.6 Potholes</h2>
+        <table>
+            <thead><tr><th>Severity Level</th><th>Potholes</th></tr></thead>
+            <tbody>
+                <tr><td>Poor</td><td>&gt; 1%</td></tr>
+                <tr><td>Fair</td><td>0.1 - 1%</td></tr>
+                <tr><td>Good</td><td>&lt; 0.1%</td></tr>
+            </tbody>
+        </table>
+        <div class="table-caption">Table 5: Severity Levels for Potholes</div>
+
+        <h2>0.2.7 Patching</h2>
+        <table>
+            <thead><tr><th>Severity Level</th><th>Patching</th></tr></thead>
+            <tbody>
+                <tr><td>Poor</td><td>&gt; 10%</td></tr>
+                <tr><td>Fair</td><td>1 - 10%</td></tr>
+                <tr><td>Good</td><td>&lt; 1%</td></tr>
+            </tbody>
+        </table>
+        <div class="table-caption">Table 6: Severity Levels for Patching</div>
+
+        <h2>0.2.8 Depression</h2>
+        <table>
+            <thead><tr><th>Severity Level</th><th>Depression</th></tr></thead>
+            <tbody>
+                <tr><td>Poor</td><td>&gt; 5%</td></tr>
+                <tr><td>Fair</td><td>1 - 5%</td></tr>
+                <tr><td>Good</td><td>&lt; 1%</td></tr>
+            </tbody>
+        </table>
+        <div class="table-caption">Table 7: Severity Levels for Depression</div>
+
+        <h2>0.2.9 Edge Break</h2>
+        <table>
+            <thead><tr><th>Severity Level</th><th>Edge Crack</th></tr></thead>
+            <tbody>
+                <tr><td>Poor</td><td>&gt; 10%</td></tr>
+                <tr><td>Fair</td><td>1 - 10%</td></tr>
+                <tr><td>Good</td><td>&lt; 1%</td></tr>
+            </tbody>
+        </table>
+        <div class="table-caption">Table 8: Severity Levels for Edge Break</div>
+    </div>
+</div>
+
+<!-- PAGE 12: Results Section -->
+<div class="page">
+    <div class="content-section">
+        <h1>0.3 Results</h1>
+        <p>
+            Detections and analyses were performed in 10-meter intervals along the entire stretch of the road.
+            The approach was adjusted based on the availability of GPS data.
+        </p>
+    </div>
+</div>
+
+<!-- PAGE 13: Road Width -->
+<div class="page">
+    <div class="content-section">
+        <h2>0.3.1 Road Width</h2>
+        <p>The Average Road width of the stretch is approximately <span>{{ averageWidth }}</span>.</p>
+    </div>
+    <div class="figure">
+        <div class="figure-placeholder">
+            <div style="font-size: 14pt; font-weight: bold;">Road Width Variation Chart</div>
+            <div style="font-size: 10pt; margin-top: 8pt; color: #718096;">Chart generated from survey data</div>
+        </div>
+        <div class="figure-caption">Figure 2: Road width per Chainage</div>
+    </div>
+</div>
+
+<!-- PAGE 14: Potholes -->
+<div class="page">
+    <div class="content-section">
+        <h2>0.3.2 Potholes</h2>
+    </div>
+    <div class="figure">
+        {% if potholesChartAvailable %}
+        <div>
+            <img src="{{ potholesChart }}" />
+        </div>
+        {% else %}
+        <div class="figure-not-available">
+            <div class="figure-not-available-content">
+                <div class="figure-not-available-icon"></div>
+                <div class="figure-not-available-title">Chart Not Available</div>
+                <div class="figure-not-available-message">Pothole defect analysis was not performed for this survey segment.</div>
+                <div class="figure-not-available-badge">Analysis Not Requested</div>
+            </div>
+            <div class="figure-not-available-pattern"></div>
+        </div>
+        {% endif %}
+        <div class="figure-caption">Figure 3: Graph of defect percentage for Potholes</div>
+    </div>
+    {% if potholesChartAvailable %}
+    <div class="inference">
+        <h4>Inference</h4>
+        <ul>
+            <li>The graph above illustrates the detection of potholes along the analyzed stretch.</li>
+            <li>{{ potholesInference }}</li>
+        </ul>
+    </div>
+    {% endif %}
+</div>
+
+<!-- PAGE 15: Raveling -->
+<div class="page">
+    <div class="content-section">
+        <h2>0.3.3 Raveling</h2>
+    </div>
+    <div class="figure">
+        {% if ravelingChartAvailable %}
+        <div>
+            <img src="{{ ravelingChart }}" />
+        </div>
+        {% else %}
+        <div class="figure-not-available">
+            <div class="figure-not-available-content">
+                <div class="figure-not-available-icon"></div>
+                <div class="figure-not-available-title">Chart Not Available</div>
+                <div class="figure-not-available-message">Raveling defect analysis was not performed for this survey segment.</div>
+                <div class="figure-not-available-badge">Analysis Not Requested</div>
+            </div>
+            <div class="figure-not-available-pattern"></div>
+        </div>
+        {% endif %}
+        <div class="figure-caption">Figure 4: Graph of defect percentage for Ravelling</div>
+    </div>
+    {% if ravelingChartAvailable %}
+    <div class="inference">
+        <h4>Inference</h4>
+        <ul>
+            <li>The above graph shows raveling percentage of pavement surface.</li>
+            <li>{{ ravelingInference }}</li>
+        </ul>
+    </div>
+    {% endif %}
+</div>
+
+<!-- PAGE 16: Patchwork -->
+<div class="page">
+    <div class="content-section">
+        <h2>0.3.4 Patchwork</h2>
+    </div>
+    <div class="figure">
+        {% if patchworkChartAvailable %}
+        <div>
+            <img src="{{ patchworkChart }}" />
+        </div>
+        {% else %}
+        <div class="figure-not-available">
+            <div class="figure-not-available-content">
+                <div class="figure-not-available-icon"></div>
+                <div class="figure-not-available-title">Chart Not Available</div>
+                <div class="figure-not-available-message">Patchwork defect analysis was not performed for this survey segment.</div>
+                <div class="figure-not-available-badge">Analysis Not Requested</div>
+            </div>
+            <div class="figure-not-available-pattern"></div>
+        </div>
+        {% endif %}
+        <div class="figure-caption">Figure 5: Graph of defect percentage for Patchwork</div>
+    </div>
+    {% if patchworkChartAvailable %}
+    <div class="inference">
+        <h4>Inference</h4>
+        <ul>
+            <li>The above graph shows the Patchwork percentage of pavement surface.</li>
+            <li>{{ patchworkInference }}</li>
+        </ul>
+    </div>
+    {% endif %}
+</div>
+
+<!-- PAGE 17: Cracking -->
+<div class="page">
+    <div class="content-section">
+        <h2>0.3.5 Cracking</h2>
+        {% if crackingChartAvailable %}
+        <div>
+            <img src="{{ crackingChart }}" />
+        </div>
+        {% else %}
+        <div class="figure-not-available">
+            <div class="figure-not-available-content">
+                <div class="figure-not-available-icon"></div>
+                <div class="figure-not-available-title">Chart Not Available</div>
+                <div class="figure-not-available-message">
+                    Cracking analysis was not performed for this survey segment.
+                </div>
+                <div class="figure-not-available-badge">
+                    Analysis Not Requested
+                </div>
+            </div>
+            <div class="figure-not-available-pattern"></div>
+        </div>
+        {% endif %}
+        {% if crackingChartAvailable %}
+        <div class="inference">
+            <h4>Inference</h4>
+            <ul>
+                <li>The above graph shows the Cracking percentage of pavement surface.</li>
+                <li>{{ crackingInference }}</li>
+            </ul>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- PAGE 18: Shoving, Depression, Edge Break -->
+<div class="page">
+    <div class="content-section">
+        <h2>0.3.6 Shoving, Depression, Edge Break</h2>
+    </div>
+    <div class="figure">
+        {% if edgeBreakChartAvailable %}
+        <div>
+            <img src="{{ edgeBreakChart }}" />
+        </div>
+        {% else %}
+        <div class="figure-not-available">
+            <div class="figure-not-available-content">
+                <div class="figure-not-available-icon"></div>
+                <div class="figure-not-available-title">Chart Not Available</div>
+                <div class="figure-not-available-message">Edge break defect analysis was not performed for this survey segment.</div>
+                <div class="figure-not-available-badge">Analysis Not Requested</div>
+            </div>
+            <div class="figure-not-available-pattern"></div>
+        </div>
+        {% endif %}
+        <div class="figure-caption">Figure 6: Graph of defect percentage for Edge Break</div>
+    </div>
+    <div class="inference">
+        <h4>Inference</h4>
+        <ul>
+            <li><strong>Edge Break Analysis:</strong> <span>{{ edgeBreakInference }}</span></li>
+            <li><strong>Absent Defects:</strong> <span>{{ absentDefectsInference }}</span></li>
+            <li><strong>Overall Condition:</strong> <span>{{ overallEdgeCondition }}</span></li>
+        </ul>
+    </div>
+</div>
+
+<!-- PAGE 19: Summary and Ratings -->
+<div class="page">
+    <div class="summary-box">
+        <h3>Summary</h3>
+        <ol>
+            <li>The average width of the pavement is approximately <span>{{ averageWidth }}</span>.</li>
+            <li>{{ summaryPoint2 }}</li>
+            <li>{{ summaryPoint3 }}</li>
+            <li>{{ summaryPoint4 }}</li>
+            <li>{{ summaryPoint5 }}</li>
+            <li>{{ summaryPoint6 }}</li>
+        </ol>
+    </div>
+
+    <div class="content-section">
+        <h1>0.4 Ratings</h1>
+
+        <table style="width: 50%; margin: 14pt 0;">
+            <thead>
+                <tr><th>Rating</th><th>Condition</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>1</td><td>Poor</td></tr>
+                <tr><td>1.1-2</td><td>Fair</td></tr>
+                <tr><td>2.1-3</td><td>Good / No Detections</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Defect Ratings</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Defects</th>
+                    <th>No Detections</th>
+                    <th>Good</th>
+                    <th>Fair</th>
+                    <th>Poor</th>
+                    <th>Weightage</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for rating in defectRatings %}
+                <tr>
+                    <td>{{ rating.defectName }}</td>
+                    <td>{{ rating.noDetections }}</td>
+                    <td>{{ rating.good }}</td>
+                    <td>{{ rating.fair }}</td>
+                    <td>{{ rating.poor }}</td>
+                    <td><strong>{{ rating.weightage }}</strong></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="final-rating">
+        <h3>Final Rating</h3>
+        <div class="rating-value">{{ overallRating }}</div>
+        <p style="font-size: 12pt; font-weight: bold;">Overall rating of the entire route is <span>{{ overallRating }}</span>.</p>
+        <p style="margin-top: 12pt; font-size: 10pt;">{{ finalRatingDescription }}</p>
+    </div>
+
+    <div class="doc-footer">
+        Generated automatically | Road Condition Assessment System | WayVision
+    </div>
+</div>
+
+</body>
+</html>
